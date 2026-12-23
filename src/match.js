@@ -3,7 +3,8 @@ import {transaction} from './db.js';
 export class Match{
  constructor(db,hub,ai){
   this.db=db;this.hub=hub;this.ai=ai;
-  this.last=this.readBalls(0).at(-1)||null;
+  const last=db.prepare('SELECT seq,event FROM balls WHERE match_id=? ORDER BY seq DESC LIMIT 1').get('demo');
+  this.last=last?{...JSON.parse(last.event),type:'ball',seq:last.seq}:null;
   this.pendingAI=0;
  }
  get state(){return this.last?.score||fresh();}
@@ -66,7 +67,7 @@ export class Match{
  facts(){
   if(!this.last)return {refusal:'No deliveries have been recorded yet.'};
   const s=this.state, best=[...s.batters].sort((a,b)=>b.runs-a.runs)[0];
-  const events=this.readBalls(0).filter(b=>b.innings===s.innings);
+  const events=this.db.prepare("SELECT event FROM balls WHERE match_id=? AND json_extract(event,'$.innings')=?").all('demo',s.innings).map(row=>JSON.parse(row.event));
   const fours=events.filter(b=>b.legal&&b.runs===4).length,sixes=events.filter(b=>b.legal&&b.runs===6).length;
   return {top:best.name+' is the current innings top scorer with '+best.runs+' runs.',
    score:s.team+' are '+s.runs+'/'+s.wickets+' in '+s.overs+' overs.',
