@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1926"><link rel="manifest" href="/manifest.webmanifest">
+<title>Krikbuzz Live — Match Centre</title><link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="topbar"><div class="shell nav"><a class="brand" href="/"><span class="brand-mark">K</span> krikbuzz<span>live</span></a><div class="nav-right"><span id="connection" class="connection" role="status">Connecting…</span><button id="auth-button" class="button ghost">Sign in</button></div></div></header>
+<main class="shell">
+<section class="intro"><div><p class="eyebrow">MATCH CENTRE</p><h1>Mumbai Meteors <span class="versus">vs</span> Delhi Falcons</h1><p class="muted">Demo league · 4 overs per innings</p></div><span class="live-pill"><i></i> LIVE</span></section>
+<section class="scoreboard panel" aria-label="Live score">
+<div class="score-main"><div class="team"><span class="team-badge" id="team-icon">MM</span><div><p class="eyebrow">BATTING · <span id="innings">INNINGS 1</span></p><h2 id="team">Mumbai Meteors</h2></div></div><div class="scoreline"><strong id="score">—</strong><span id="overs">— overs</span></div><p id="score-status" class="muted">Waiting for first delivery…</p></div>
+<div class="score-side"><div><p class="eyebrow">RUN RATE</p><strong id="rate">—</strong></div><div><p class="eyebrow">RECENT BALLS</p><div class="ball-strip" id="recent"><span class="muted">No balls yet</span></div></div></div>
+</section>
+<div class="layout"><div class="main-col">
+<section class="panel section"><div class="section-head"><h2>Ball-by-ball</h2><span class="small muted" id="delivery-count">Waiting for live feed</span></div><div id="feed" class="feed" aria-live="polite"><p class="empty">The first ball will appear here.</p></div></section>
+<section class="panel section"><div class="section-head"><h2>Scorecard</h2><span id="scorecard-innings" class="small muted"></span></div><div class="table-wrap"><table><thead><tr><th>Batter</th><th>R</th><th>B</th><th>SR</th></tr></thead><tbody id="batters"><tr><td colspan="4" class="empty">Waiting for scorecard…</td></tr></tbody></table></div></section>
+</div><aside class="side-col">
+<section class="panel section"><div class="section-head"><h2>Predict the next over</h2><span class="tiny-tag">+10 pts</span></div><p id="prediction-target" class="muted">Waiting for match…</p><div class="buckets" id="buckets"><button data-bucket="0-5">0–5<span>runs</span></button><button data-bucket="6-10">6–10<span>runs</span></button><button data-bucket="11+">11+<span>runs</span></button></div><p class="small muted">Correct bucket: 10 pts · Adjacent: 3 pts</p><div id="prediction-status" class="status" role="status"></div></section>
+<section class="panel section"><div class="section-head"><h2>Leaderboard</h2><span class="small muted">Live rankings</span></div><div id="leaderboard"><p class="empty">No predictions yet. Be the first!</p></div></section>
+<section class="panel section"><div class="section-head"><h2>Ask the match</h2><span class="ai-label">AI</span></div><p class="muted small">Answers based on recorded deliveries.</p><div class="suggestions"><button data-question="Who is the top scorer?">Top scorer?</button><button data-question="What is the run rate?">Run rate?</button></div><form id="ask-form" class="input-row"><input id="question" maxlength="250" placeholder="Ask about the match…" aria-label="Question" required><button class="button primary" type="submit">Ask</button></form><p id="answer" class="answer" role="status">Try asking about the score or wickets.</p></section>
+<section class="panel section"><div class="section-head"><h2>Fan chat</h2><span class="small muted">Live</span></div><div class="chat-log" id="chat" aria-live="polite"><p class="empty">Start the conversation.</p></div><form id="chat-form" class="input-row"><input id="chat-text" maxlength="300" placeholder="Share your thoughts…" aria-label="Chat message" required><button class="button primary">Send</button></form><p id="chat-status" class="status" role="status">Be respectful. 5 messages per 10 seconds.</p></section>
+</aside></div>
+<footer>Live simulated cricket · All teams and players are fictional.</footer>
+</main>
+<dialog id="auth-dialog"><form id="auth-form"><div class="section-head"><h2 id="auth-title">Sign in</h2><button type="button" id="close-auth" class="button ghost" aria-label="Close">×</button></div><label id="name-label" hidden>Name<input id="name" autocomplete="name" maxlength="50"></label><label>Email<input id="email" type="email" autocomplete="email" required></label><label>Password<input id="password" type="password" minlength="8" maxlength="128" autocomplete="current-password" required></label><p id="auth-error" class="status" role="alert"></p><button type="submit" class="button primary">Continue</button><button type="button" id="toggle-auth" class="button ghost">Create an account</button></form></dialog>
+<script src="/app.js" type="module"></script></body></html>
