@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: krikbuzz-live
+    runtime: node
+    plan: starter
+    buildCommand: npm run check
+    startCommand: npm start
+    healthCheckPath: /api/health
+    disk:
+      name: cricket-data
+      mountPath: /var/data
+      sizeGB: 5
+    envVars:
+      - key: NODE_VERSION
+        value: 24.11.1
+      - key: DB_PATH
+        value: /var/data/krikbuzz.sqlite
+      - key: JWT_SECRET
+        generateValue: true
+      - key: BALL_INTERVAL_MS
+        value: "2800"
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-2.5-flash-lite

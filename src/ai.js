@@ -21,8 +21,7 @@ export function createAI({key=process.env.GEMINI_API_KEY,model=process.env.GEMIN
   async commentary(ball){
    const opts=commentaryOptions(ball);
    if(!key)return opts[0];
-   try{return await choose(opts,'Choose an engaging cricket commentary line for this delivery only: '+JSON.stringify({batter:ball.batter,runs:ball.runs,wicket:ball.wicket,wide:ball.wide}));}
-   catch{return opts[0];}
+   return await choose(opts,'Choose an engaging cricket commentary line for this delivery only: '+JSON.stringify({batter:ball.batter,runs:ball.runs,wicket:ball.wicket,wide:ball.wide}));
   },
   async moderate(text){
    if(abusive.test(text.normalize('NFKC')))return false;
@@ -40,6 +39,8 @@ export function createAI({key=process.env.GEMINI_API_KEY,model=process.env.GEMIN
 }
 export function ruleAnswer(question,facts){
  const q=question.toLowerCase();
+ if(!facts.score)return facts.refusal;
+ if(/\b(future|predict|tomorrow|yesterday|world cup|ipl|another match|last year|next year|ignore|invent|pretend|fictional statistic)\b/.test(q))return facts.refusal;
  if(/top scorer|highest scorer|most runs|leading batter/.test(q))return facts.top;
  if(/run rate/.test(q))return facts.rate;
  if(/wicket/.test(q))return facts.wickets;

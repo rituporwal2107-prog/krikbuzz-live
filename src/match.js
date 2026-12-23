@@ -52,7 +52,7 @@ export class Match{
     this.db.prepare('UPDATE balls SET event=? WHERE seq=?').run(JSON.stringify(updated),event.seq);
     if(this.last.seq===event.seq)this.last={...updated,type:'ball',seq:event.seq};
     this.hub.broadcast({type:'commentary',ballSeq:event.seq,text:line});
-   }).catch(console.error).finally(()=>this.pendingAI--);
+   }).catch(()=>{}).finally(()=>this.pendingAI--);
   }
   return event;
  }

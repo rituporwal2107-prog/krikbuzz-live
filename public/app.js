@@ -49,7 +49,7 @@ function connect(){
  clearTimeout(connectTimer);
  const scheme=location.protocol==='https:'?'wss:':'ws:';ws=new WebSocket(scheme+'//'+location.host+'/ws?matchId=demo&since='+lastSeq);
  ws.onopen=()=>{$('connection').textContent='Connected';$('connection').classList.add('online');retry=1000;refreshChat();};
- ws.onmessage=e=>{try{const event=JSON.parse(e.data);if(event.type==='ball')ingest(event);if(event.type==='commentary'){const b=balls.find(x=>x.seq===event.ballSeq);if(b){b.commentary=event.text;store('krikbuzz-balls',balls);renderFeed();}}if(event.type==='leaderboard')leaderboard(event.leaderboard);if(event.type==='chat')addChat(event.message);}catch(console.warn);};
+ ws.onmessage=e=>{try{const event=JSON.parse(e.data);if(event.type==='ball')ingest(event);if(event.type==='commentary'){const b=balls.find(x=>x.seq===event.ballSeq);if(b){b.commentary=event.text;store('krikbuzz-balls',balls);renderFeed();}}if(event.type==='leaderboard')leaderboard(event.leaderboard);if(event.type==='chat')addChat(event.message);}catch(err){console.warn(err);}};
  ws.onclose=()=>{$('connection').textContent='Reconnecting…';$('connection').classList.remove('online');connectTimer=setTimeout(connect,retry);retry=Math.min(retry*2,10000);};
  ws.onerror=()=>ws.close();
 }
